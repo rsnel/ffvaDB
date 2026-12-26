@@ -37,7 +37,7 @@ EOT;
 
 $result = mysqli_query_safe($query);
 
-while ($row = mysqli_fetch_array($result, MYSQL_NUM)) $return[] = array('value' => $row[0], 'label' => $row[1]);
+while ($row = mysqli_fetch_array($result, MYSQLI_NUM)) $return[] = array('value' => $row[0], 'label' => $row[1]);
 
 echo(json_encode($return));
 
