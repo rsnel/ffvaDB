@@ -24,7 +24,7 @@ SELECT day, month, GROUP_CONCAT(name SEPARATOR ', ') name  FROM (
 		FROM relations
 		JOIN relations2ppl USING (relation_id)
 		JOIN ppl USING (ppl_id)
-		JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
+		LEFT JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
 		LEFT JOIN datenodes AS dod ON dod.datenode_id = ppl.date_of_death
 		LEFT JOIN firstnames2ppl USING (ppl_id)
 		LEFT JOIN surnames2ppl USING (ppl_id)
@@ -41,7 +41,7 @@ SELECT day, month, GROUP_CONCAT(name SEPARATOR ', ') name  FROM (
 		FROM relations
 		JOIN relations2ppl USING (relation_id)
 		JOIN ppl USING (ppl_id)
-		JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
+		LEFT JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
 		LEFT JOIN datenodes AS dod ON dod.datenode_id = ppl.date_of_death
 		LEFT JOIN firstnames2ppl USING (ppl_id)
 		LEFT JOIN surnames2ppl USING (ppl_id)

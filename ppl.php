@@ -103,13 +103,13 @@ EOT
 , $_GET['ppl_id']);
 
 $result7 = mysqli_query_safe(<<<EOT
-SELECT child_ppl_id, CONCAT(firstname, IF(prefix = '', '', CONCAT(' ', prefix)), ' ', surname, ' (', dob.date, ')') naam FROM familytree
+SELECT child_ppl_id, CONCAT(firstname, IF(prefix = '', '', CONCAT(' ', prefix)), ' ', surname, ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
 LEFT JOIN firstnames2ppl AS f2p ON child_ppl_id = f2p.ppl_id
 LEFT JOIN firstnames USING (firstname_id)
 LEFT JOIN surnames2ppl AS s2p ON child_ppl_id = s2p.ppl_id
 LEFT JOIN surnames USING (surname_id)
 JOIN ppl ON child_ppl_id = ppl.ppl_id
-JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
+LEFT JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
 WHERE parent_ppl_id = '%q'
 GROUP BY child_ppl_id
 ORDER BY dob.date

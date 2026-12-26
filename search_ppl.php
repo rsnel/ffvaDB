@@ -14,10 +14,10 @@ SELECT ppl_id id, CONCAT(GROUP_CONCAT(DISTINCT
 	CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname)
 	COLLATE utf8_unicode_ci
 	ORDER BY fe.date, se.date
-	SEPARATOR ', '), ' (', dob.date, ')', IF(dod.date <= NOW(), ' $cross'
+	SEPARATOR ', '), ' (', IFNULL(dob.date, '?'), ')', IF(dod.date <= NOW(), ' $cross'
 , '')) name
 FROM ppl
-JOIN datenodes AS dob ON ppl.date_of_birth = dob.datenode_id
+LEFT JOIN datenodes AS dob ON ppl.date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON ppl.date_of_death = dod.datenode_id
 LEFT JOIN firstnames2ppl USING (ppl_id)
 LEFT JOIN surnames2ppl USING (ppl_id)

@@ -75,9 +75,9 @@ EOT
 }
 
 $result = mysqli_query_safe(<<<EOT
-SELECT ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', dob.date, ')') 
+SELECT ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, 'onbekend'), ')') 
 FROM ppl
-JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
+LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON date_of_death = dod.datenode_id
 LEFT JOIN firstnames2ppl USING (ppl_id)
 LEFT JOIN surnames2ppl USING (ppl_id)
