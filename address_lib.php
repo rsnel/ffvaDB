@@ -11,25 +11,9 @@ function get_person($src) {
 	return (int)$ppl_id;
 }
 
-// name of a person: current name, or else the most recent one
+// name of a person on the given or implicit date
 function sprint_name($ppl_id) {
-	$firstname = mysqli_fetch_row(mysqli_query_safe(<<<EOT
-SELECT firstname FROM firstnames2ppl
-JOIN firstnames USING (firstname_id)
-LEFT JOIN datenodes ON established = datenode_id
-WHERE ppl_id = %u
-ORDER BY disestablished = 0 DESC, priority DESC, date DESC LIMIT 1
-EOT
-	, $ppl_id));
-	$surname = mysqli_fetch_row(mysqli_query_safe(<<<EOT
-SELECT CONCAT(IF(prefix != '', CONCAT(prefix, ' '), ''), surname) FROM surnames2ppl
-JOIN surnames USING (surname_id)
-LEFT JOIN datenodes ON established = datenode_id
-WHERE ppl_id = %u
-ORDER BY disestablished = 0 DESC, priority DESC, date DESC LIMIT 1
-EOT
-	, $ppl_id));
-	$name = entenc_once(trim(($firstname?$firstname[0]:'').' '.($surname?$surname[0]:'')));
+	$name = entenc_once(sprint_singular('SELECT '.sql_name('%u'), $ppl_id, $ppl_id));
 	return '<a href="ppl.php?ppl_id='.$ppl_id.'">'.($name != ''?$name:'ppl_id='.$ppl_id).'</a>';
 }
 

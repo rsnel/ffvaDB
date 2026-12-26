@@ -39,8 +39,9 @@ LIMIT 18446744073709551615
 EOT;
 
 
+$date_parm = sprint_date_parm();
 $query = <<<EOT
-SELECT CONCAT('<a href="ppl.php?ppl_id=', ppl_id, '">', ppl_id, '</a>') id, CONCAT(IFNULL(CONCAT(firstname, ' '), ''), IF(prefix != '', CONCAT(prefix, ' '), ''), IFNULL(surname, ' ')) name, date_of_birth,
+SELECT CONCAT('<a href="ppl.php?ppl_id=', ppl_id, '$date_parm">', ppl_id, '</a>') id, CONCAT(IFNULL(CONCAT(firstname, ' '), ''), IF(prefix != '', CONCAT(prefix, ' '), ''), IFNULL(surname, ' ')) name, date_of_birth,
 	IFNULL(CONCAT(street, ' ', number), '-') street_number, IFNULL(zipcode, '-') zipcode, IFNULL(city, '-') city, IFNULL(email, '-') email, IF(phonenumber IS NULL, '-', IF(phonenumber LIKE '+31(0)%%', CONCAT('0', SUBSTRING(phonenumber, 7)), phonenumber)) phonenumber
 FROM ( $sub_query ) sub
 LEFT JOIN addresses USING (address_id)

@@ -149,6 +149,37 @@ function is_date($date) {
 	return 1;
 }
 
+// the given date, or else the implicit date: today
+function get_date() {
+	return isset($_GET['date']) && is_string($_GET['date']) && is_date($_GET['date'])?$_GET['date']:date('Y-m-d');
+}
+
+// to pass the date along in links, empty if it is today
+function sprint_date_parm() {
+	return get_date() == date('Y-m-d')?'':'&amp;date='.get_date();
+}
+
+// SQL expression for the name of the person with id $ppl_id (also an SQL
+// expression) on the given or implicit date. The name with the highest
+// priority wins, if there is no valid name on that date, then another name of
+// this person is used
+function sql_name($ppl_id) {
+	$date = get_date();
+	$parts = array();
+	foreach (array('firstname' => 'firstname', 'surname' => "CONCAT_WS(' ', NULLIF(prefix, ''), surname)") as $type => $expr)
+		$parts[] = <<<EOT
+( SELECT $expr FROM {$type}s2ppl AS n2p
+JOIN {$type}s USING ({$type}_id)
+LEFT JOIN datenodes AS n_est ON n2p.established = n_est.datenode_id
+LEFT JOIN datenodes AS n_disest ON n2p.disestablished = n_disest.datenode_id
+WHERE n2p.ppl_id = $ppl_id
+ORDER BY IFNULL(( n2p.established = 0 OR n_est.date <= '$date' ) AND
+	( n2p.disestablished = 0 OR n_disest.date > '$date' ), 0) DESC, n2p.priority DESC, n_est.date DESC, {$type}_id
+LIMIT 1 )
+EOT;
+	return "CONCAT_WS(' ', ".implode(', ', $parts).')';
+}
+
 // format characters
 // %% -> %
 // %q -> string to be escaped, must already be insides 's in $format

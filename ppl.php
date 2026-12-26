@@ -106,12 +106,9 @@ ORDER BY est.date, priority DESC
 EOT
 , $_GET['ppl_id']);
 
+$sql_name = 'sql_name'; // to be able to use it in heredocs
 $result7 = mysqli_query_safe(<<<EOT
-SELECT child_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
-LEFT JOIN firstnames2ppl AS f2p ON child_ppl_id = f2p.ppl_id
-LEFT JOIN firstnames USING (firstname_id)
-LEFT JOIN surnames2ppl AS s2p ON child_ppl_id = s2p.ppl_id
-LEFT JOIN surnames USING (surname_id)
+SELECT child_ppl_id, CONCAT({$sql_name('child_ppl_id')}, ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
 JOIN ppl ON child_ppl_id = ppl.ppl_id
 LEFT JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
 WHERE parent_ppl_id = '%q'
@@ -121,11 +118,7 @@ EOT
 , $_GET['ppl_id']);
 
 $result8 = mysqli_query_safe(<<<EOT
-SELECT parent_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
-LEFT JOIN firstnames2ppl AS f2p ON parent_ppl_id = f2p.ppl_id
-LEFT JOIN firstnames USING (firstname_id)
-LEFT JOIN surnames2ppl AS s2p ON parent_ppl_id = s2p.ppl_id
-LEFT JOIN surnames USING (surname_id)
+SELECT parent_ppl_id, CONCAT({$sql_name('parent_ppl_id')}, ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
 JOIN ppl ON parent_ppl_id = ppl.ppl_id
 LEFT JOIN datenodes AS dob ON dob.datenode_id = ppl.date_of_birth
 WHERE child_ppl_id = '%q'
@@ -134,16 +127,18 @@ ORDER BY dob.date
 EOT
 , $_GET['ppl_id']);
 
+$date_query = sprint_date_parm() == ''?'':'?date='.get_date();
 html_head('Family, Friends & Vague Aquiantances DB', <<<EOT
-	$('#ppl_id').autocomplete({ source: "search_ppl.php" });
-	$('#child_ppl_id').autocomplete({ source: "search_ppl.php" });
+	$('#ppl_id').autocomplete({ source: "search_ppl.php$date_query" });
+	$('#child_ppl_id').autocomplete({ source: "search_ppl.php$date_query" });
 EOT
 ); ?>
 <? 
 echo(sprint_form($ppl_search_form));
 echo('<p>ppl_id='.entenc($_GET['ppl_id']).', ');
-echo('<a href="tree.php?ppl_id='.entenc($_GET['ppl_id']).'">tree</a>, ');
-echo('<a href="relations.php?ppl_id='.entenc($_GET['ppl_id']).'">relations</a>');
+echo('<a href="tree.php?ppl_id='.entenc($_GET['ppl_id']).sprint_date_parm().'">tree</a>, ');
+echo('<a href="relations.php?ppl_id='.entenc($_GET['ppl_id']).sprint_date_parm().'">relations</a>');
+if (sprint_date_parm() != '') echo(', namen op '.get_date());
 echo('</p>'."\n");
 echo(sprint_table($result));
 echo(sprint_table($result2));
