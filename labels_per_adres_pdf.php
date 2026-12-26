@@ -169,6 +169,7 @@ WHERE ( ( SELECT date FROM datenodes WHERE datenode_id = date_of_birth ) <= '$da
 	( date_of_death = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = date_of_death ) > '$date' )
 	AND ( $query_string )
 ORDER BY f_priority DESC, a_priority DESC, s_priority DESC
+LIMIT 18446744073709551615
 EOT;
 
 $sub_queryf = <<<EOT
@@ -199,6 +200,7 @@ WHERE ( ( SELECT date FROM datenodes WHERE datenode_id = date_of_birth ) <= '$da
 	( date_of_death = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = date_of_death ) > '$date' )
 	AND ( $query_stringf )
 ORDER BY f_priority DESC, a_priority DESC, s_priority DESC
+LIMIT 18446744073709551615
 EOT;
 
 $query = <<<EOT

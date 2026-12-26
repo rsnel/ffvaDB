@@ -35,6 +35,7 @@ LEFT JOIN addresses2ppl AS a2p ON ppl.ppl_id = a2p.ppl_id AND
 WHERE ( ( SELECT date FROM datenodes WHERE datenode_id = date_of_birth ) <= '$date' OR date_of_birth = 0 ) AND
 	( date_of_death = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = date_of_death ) > '$date' )
 ORDER BY f_priority DESC, a_priority DESC, s_priority DESC
+LIMIT 18446744073709551615
 EOT;
 
 
