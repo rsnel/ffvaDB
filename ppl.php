@@ -49,12 +49,20 @@ ORDER BY est.date, priority DESC
 EOT
 , $_GET['ppl_id']);
 
+$residence_parms = <<<EOT
+'ppl_id=', ppl_id, '&amp;address_id=', address_id, '&amp;priority=', priority,
+			'&amp;e_id=', addresses2ppl.established, '&amp;d_id=', addresses2ppl.disestablished
+EOT;
+
 $result4 = mysqli_query_safe(<<<EOT
-SELECT address_id, street, number, zipcode, city, priority,
+SELECT address_id, extra_line, street, number, zipcode, city, country, priority,
 	addresses2ppl.established e_id,
 	est.date established,
 	addresses2ppl.disestablished d_id,
-	disest.date disestablished
+	disest.date disestablished,
+	CONCAT('<a href="edit_address.php?ppl_id=', ppl_id, '&amp;address_id=', address_id, '">adres wijzigen</a>, ',
+		'<a href="edit_residence.php?', $residence_parms, '">periode/prioriteit</a>',
+		IF(addresses2ppl.disestablished = 0, CONCAT(', <a href="relocate.php?', $residence_parms, '">verhuizing</a>'), '')) acties
 FROM addresses2ppl
 JOIN addresses USING (address_id)
 LEFT JOIN datenodes AS est ON addresses2ppl.established = est.datenode_id
@@ -137,6 +145,7 @@ echo(sprint_table($result));
 echo(sprint_table($result2));
 echo(sprint_table($result3));
 echo(sprint_table($result4));
+echo('<p><a href="add_address.php?ppl_id='.entenc($_GET['ppl_id']).'">adres toevoegen</a></p>'."\n");
 echo(sprint_table($result5));
 echo(sprint_table($result6));
 echo(sprint_table($result7));
