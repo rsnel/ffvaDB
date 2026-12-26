@@ -1,9 +1,10 @@
 <?
 require('lib.php');
 require('forms.php');
+require('address_lib.php');
 require('newperson_form.php');
 
-$form = sprint_form($newperson_form);
+$form = sprint_form($newperson_form, array('country' => 'Nederland'));
 
 html_head('Family, Friends & Vague Aquiantances DB - Entry', <<<EOT
 	$('#street').autocomplete({ source: "search.php?type=street" });

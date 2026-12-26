@@ -117,6 +117,12 @@ $newperson_form = array(
 			'pp' => 'entenc',
 			'maxlength' => 64,
 			'pp_maxlength' => 64
+		),
+		array(
+			'name' => 'country',
+			'label' => 'Land',
+			'type' => 'select',
+			'options' => get_countries()
 		)
 	)
 );

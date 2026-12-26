@@ -1,6 +1,7 @@
 <?
 require('lib.php');
 require('forms.php');
+require('address_lib.php');
 require('newperson_form.php');
 validate_form($newperson_form, $out);
 
@@ -49,10 +50,7 @@ if ($out['surname']) {
 
 
 if ($out['city'] != '') {
-mysqli_query_safe("INSERT IGNORE INTO addresses ( street, number, city, zipcode ) VALUES ( '%q', '%q', '%q', '%q' )",
-	$out['street'], $out['number'], $out['city'], $out['zipcode']);
-if (mysqli_affected_rows($GLOBALS['db'])) $address_id = mysqli_insert_id($GLOBALS['db']);
-else $address_id = sprint_singular("SELECT address_id FROM addresses WHERE street = '%q' AND number = '%q' AND city = '%q' AND zipcode = '%q' AND country = 'Nederland' AND extra_line = ''", $out['street'], $out['number'], $out['city'], $out['zipcode']);
+$address_id = find_or_create_address($out + array('extra_line' => ''));
 
 mysqli_query_safe("INSERT INTO addresses2ppl ( address_id, ppl_id ) VALUES ( '$address_id', '$ppl_id' )");
 }
