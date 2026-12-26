@@ -21,6 +21,9 @@ case 'number':
 case 'prefix':
 	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT prefix FROM surnames WHERE prefix LIKE '$term%'");
 	break;
+case 'firstname':
+	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT firstname FROM firstnames WHERE firstname LIKE '$term%'");
+	break;
 case 'surname':
 	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT surname FROM surnames WHERE surname LIKE '$term%'");
 	break;

@@ -59,10 +59,10 @@ function find_address_control() {
 	return array(array('name' => 'find_address', 'label' => 'Zoek bestaand adres'));
 }
 
-function priority_control() {
+function priority_control($label = 'Prioriteit (hoogste is hoofdadres)') {
 	return array(
 		'name' => 'new_priority',
-		'label' => 'Prioriteit (hoogste is hoofdadres)',
+		'label' => $label,
 		'required' => true,
 		'validator' => 'validate_form_priority',
 		'maxlength' => 6
@@ -77,6 +77,15 @@ function date_control($name, $label, $required = false) {
 		'required' => $required,
 		'validator' => 'validate_form_date'
 	);
+}
+
+function change_shared_control($shared) {
+	if (!$shared) return array();
+	return array(array(
+		'name' => 'change_shared',
+		'label' => 'Gewijzigde datum ook aanpassen voor onderstaande gebeurtenissen',
+		'type' => 'checkbox'
+	));
 }
 
 function edit_address_form() {
@@ -141,11 +150,7 @@ function edit_residence_form($shared) {
 			date_control('from', 'Vanaf (leeg: altijd al/onbekend)'),
 			date_control('until', 'Tot (leeg: woont er nog)'),
 			priority_control()
-		), $shared?array(array(
-			'name' => 'change_shared',
-			'label' => 'Gewijzigde datum ook aanpassen voor onderstaande gebeurtenissen',
-			'type' => 'checkbox'
-		)):array())
+		), change_shared_control($shared))
 	);
 }
 

@@ -24,7 +24,9 @@ SELECT firstname_id, firstname, priority,
 	firstnames2ppl.established e_id,
 	est.date established,
 	firstnames2ppl.disestablished d_id,
-	disest.date disestablished
+	disest.date disestablished,
+	CONCAT('<a href="edit_name.php?', 'type=firstname&amp;ppl_id=', ppl_id, '&amp;name_id=', firstname_id, '&amp;priority=', priority,
+		'&amp;e_id=', firstnames2ppl.established, '&amp;d_id=', firstnames2ppl.disestablished, '">wijzigen</a>') acties
 FROM firstnames2ppl
 JOIN firstnames USING (firstname_id)
 LEFT JOIN datenodes AS est ON firstnames2ppl.established = est.datenode_id
@@ -39,7 +41,9 @@ SELECT surname_id, prefix, surname, priority,
 	surnames2ppl.established e_id,
 	est.date established,
 	surnames2ppl.disestablished d_id,
-	disest.date disestablished
+	disest.date disestablished,
+	CONCAT('<a href="edit_name.php?', 'type=surname&amp;ppl_id=', ppl_id, '&amp;name_id=', surname_id, '&amp;priority=', priority,
+		'&amp;e_id=', surnames2ppl.established, '&amp;d_id=', surnames2ppl.disestablished, '">wijzigen</a>') acties
 FROM surnames2ppl
 JOIN surnames USING (surname_id)
 LEFT JOIN datenodes AS est ON surnames2ppl.established = est.datenode_id
@@ -143,7 +147,9 @@ echo('<a href="relations.php?ppl_id='.entenc($_GET['ppl_id']).'">relations</a>')
 echo('</p>'."\n");
 echo(sprint_table($result));
 echo(sprint_table($result2));
+echo('<p><a href="add_name.php?type=firstname&amp;ppl_id='.entenc($_GET['ppl_id']).'">voornaam toevoegen</a></p>'."\n");
 echo(sprint_table($result3));
+echo('<p><a href="add_name.php?type=surname&amp;ppl_id='.entenc($_GET['ppl_id']).'">achternaam toevoegen</a></p>'."\n");
 echo(sprint_table($result4));
 echo('<p><a href="add_address.php?ppl_id='.entenc($_GET['ppl_id']).'">adres toevoegen</a></p>'."\n");
 echo(sprint_table($result5));

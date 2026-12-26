@@ -121,8 +121,9 @@ function create_datenode($date) {
 	return mysqli_insert_id($GLOBALS['db']);
 }
 
-// html descriptions of everything that happened on this datenode, except for residence $r itself
-function datenode_users($datenode_id, $r) {
+// html descriptions of everything that happened on this datenode, except for
+// residence $r itself, or the row in $own_table that satisfies $own_where
+function datenode_users($datenode_id, $r, $own_table = '', $own_where = '') {
 	$users = array();
 	if ($datenode_id == 0) return $users;
 
@@ -148,11 +149,40 @@ function datenode_users($datenode_id, $r) {
 		array('familytree', 'child_ppl_id', 'disestablished', 'einde ouderschap'),
 		array('relations JOIN relations2ppl USING (relation_id)', 'ppl_id', 'established', 'begin relatie'),
 	) as $u) {
-		$result = mysqli_query_safe("SELECT {$u[1]} FROM {$u[0]} WHERE {$u[2]} = %u", $datenode_id);
+		$result = mysqli_query_safe("SELECT {$u[1]} FROM {$u[0]} WHERE {$u[2]} = %u".($u[0] == $own_table?" AND NOT ( $own_where )":''), $datenode_id);
 		while ($row = mysqli_fetch_row($result)) $users[] = sprint_name($row[0]).': '.$u[3];
 	}
 
 	return $users;
+}
+
+// $link has e_id, e_date, d_id and d_date, $out is the output of a form with
+// from, until and (if other things happened on the same datenodes) change_shared,
+// $users has the datenode_users of e_id and d_id
+//
+// decide what to do with the dates: keep the datenode, change the date of
+// the datenode or use another one (NULL: must be created)
+function plan_dates($link, $users, $out) {
+	$plan = array('update' => array());
+	foreach (array('e_id' => array('from', 'e_date'), 'd_id' => array('until', 'd_date')) as $id => $f) {
+		$date = $out[$f[0]];
+		$plan[$id] = $link[$id];
+		if ($date == (string)$link[$f[1]]) continue; // also keeps datenodes without a date
+		if ($date == '') $plan[$id] = 0;
+		else if ($link[$id] != 0 && (!$users[$id] || $out['change_shared'])) $plan['update'][$link[$id]] = $date;
+		else $plan[$id] = NULL;
+	}
+	return $plan;
+}
+
+// returns array(established, disestablished)
+function execute_dates($plan, $out) {
+	foreach ($plan['update'] as $datenode_id => $date)
+		mysqli_query_safe("UPDATE datenodes SET date = '%D' WHERE datenode_id = %u", $date, $datenode_id);
+	return array(
+		isset($plan['e_id'])?$plan['e_id']:create_datenode($out['from']),
+		isset($plan['d_id'])?$plan['d_id']:create_datenode($out['until'])
+	);
 }
 
 function get_countries() {
