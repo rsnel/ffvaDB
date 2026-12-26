@@ -103,7 +103,7 @@ EOT
 , $_GET['ppl_id']);
 
 $result7 = mysqli_query_safe(<<<EOT
-SELECT child_ppl_id, CONCAT(firstname, IF(prefix = '', '', CONCAT(' ', prefix)), ' ', surname, ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
+SELECT child_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
 LEFT JOIN firstnames2ppl AS f2p ON child_ppl_id = f2p.ppl_id
 LEFT JOIN firstnames USING (firstname_id)
 LEFT JOIN surnames2ppl AS s2p ON child_ppl_id = s2p.ppl_id
@@ -117,7 +117,7 @@ EOT
 , $_GET['ppl_id']);
 
 $result8 = mysqli_query_safe(<<<EOT
-SELECT parent_ppl_id, CONCAT(firstname, IF(prefix = '', '', CONCAT(' ', prefix)), ' ', surname, ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
+SELECT parent_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') naam FROM familytree
 LEFT JOIN firstnames2ppl AS f2p ON parent_ppl_id = f2p.ppl_id
 LEFT JOIN firstnames USING (firstname_id)
 LEFT JOIN surnames2ppl AS s2p ON parent_ppl_id = s2p.ppl_id

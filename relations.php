@@ -4,7 +4,7 @@ require('lib.php');
 function get_tree_anc($ppl_id, $rownum, $colnum) {
 	global $people, $familierelaties, $familie;
 	$result = mysqli_query_safe(<<<EOT
-SELECT parent_ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, 'onbekend'), ')'), YEAR(dob.date), MONTH(dob.date), DAY(dob.date)
+SELECT parent_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, 'onbekend'), ')'), YEAR(dob.date), MONTH(dob.date), DAY(dob.date)
 FROM familytree
 JOIN ppl ON ppl.ppl_id = familytree.parent_ppl_id
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
@@ -41,7 +41,7 @@ EOT
 function get_tree_desc($ppl_id, $rownum, $colnum) {
 	global $people, $familierelaties, $familie;
 	$result = mysqli_query_safe(<<<EOT
-SELECT child_ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, 'onbekend'), ')'), YEAR(dob.date), MONTH(dob.date), DAY(dob.date)
+SELECT child_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, 'onbekend'), ')'), YEAR(dob.date), MONTH(dob.date), DAY(dob.date)
 FROM familytree
 JOIN ppl ON ppl.ppl_id = familytree.child_ppl_id
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
@@ -75,7 +75,7 @@ EOT
 }
 
 $result = mysqli_query_safe(<<<EOT
-SELECT ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, 'onbekend'), ')') 
+SELECT ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, 'onbekend'), ')') 
 FROM ppl
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON date_of_death = dod.datenode_id

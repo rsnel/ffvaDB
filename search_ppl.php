@@ -11,7 +11,7 @@ $cross = html_entity_decode('&#x271D;', ENT_QUOTES, 'UTF-8');
 $query = <<<EOT
 SELECT * FROM (
 SELECT ppl_id id, CONCAT(GROUP_CONCAT(DISTINCT
-	CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname)
+	CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname)
 	COLLATE utf8_unicode_ci
 	ORDER BY fe.date, se.date
 	SEPARATOR ', '), ' (', IFNULL(dob.date, '?'), ')', IF(dod.date <= NOW(), ' $cross'

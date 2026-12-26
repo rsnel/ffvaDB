@@ -5,7 +5,7 @@ require('ppl_search_form.php');
 require('add_child_form.php');
 
 $root = sprint_singular(<<<EOT
-SELECT CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, '?'), ')') 
+SELECT CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') 
 FROM ppl
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON date_of_death = dod.datenode_id
@@ -20,7 +20,7 @@ EOT
 
 function get_tree_anc($ppl_id) {
 	$result = mysqli_query_safe(<<<EOT
-SELECT parent_ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, '?'), ')') 
+SELECT parent_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') 
 FROM familytree
 JOIN ppl ON ppl.ppl_id = familytree.parent_ppl_id
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
@@ -48,7 +48,7 @@ EOT
 
 function get_tree_desc($ppl_id) {
 	$result = mysqli_query_safe(<<<EOT
-SELECT child_ppl_id, CONCAT(firstname, ' ', IF(prefix != '', CONCAT(prefix, ' '), ''), surname, ' (', IFNULL(dob.date, '?'), ')') 
+SELECT child_ppl_id, CONCAT(CONCAT_WS(' ', firstname, NULLIF(prefix, ''), surname), ' (', IFNULL(dob.date, '?'), ')') 
 FROM familytree
 JOIN ppl ON ppl.ppl_id = familytree.child_ppl_id
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
