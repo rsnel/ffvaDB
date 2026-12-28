@@ -159,6 +159,16 @@ function sprint_date_parm() {
 	return get_date() == date('Y-m-d')?'':'&amp;date='.get_date();
 }
 
+// people who are marked as irrelevant are only shown on request
+function show_irrelevant() {
+	return !empty($_GET['irrelevant']);
+}
+
+function sprint_irrelevant_link($parms) {
+	if (show_irrelevant()) return '<a href="?'.$parms.'">verberg niet-relevante mensen</a>';
+	return '<a href="?'.$parms.($parms == ''?'':'&amp;').'irrelevant=1">toon ook niet-relevante mensen</a>';
+}
+
 // SQL expression for the name of the person with id $ppl_id (also an SQL
 // expression) on the given or implicit date. The name with the highest
 // priority wins, if there is no valid name on that date, then another name of

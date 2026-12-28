@@ -97,7 +97,8 @@ LEFT JOIN addresses2ppl AS a2p ON ppl.ppl_id = a2p.ppl_id AND
 	( a2p.established = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = a2p.established ) <= '$date' ) AND
 	( a2p.disestablished = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = a2p.disestablished ) > '$date' )
 WHERE ( ( SELECT date FROM datenodes WHERE datenode_id = date_of_birth ) <= '$date' OR date_of_birth = 0 ) AND
-	( date_of_death = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = date_of_death ) > '$date' )
+	( date_of_death = 0 OR ( SELECT date FROM datenodes WHERE datenode_id = date_of_death ) > '$date' ) AND
+	NOT irrelevant
 	AND ( $query_string )
 ORDER BY f_priority DESC, a_priority DESC, s_priority DESC
 LIMIT 18446744073709551615

@@ -17,7 +17,7 @@ SELECT ppl_id id, $current current, GROUP_CONCAT(DISTINCT
 	COLLATE utf8_unicode_ci
 	ORDER BY fe.date, se.date
 	SEPARATOR ', ') names, CONCAT(' (', IFNULL(dob.date, '?'), ')', IF(date_of_death != 0 AND IFNULL(dod.date <= NOW(), TRUE), ' $cross'
-, '')) suffix
+, ''), IF(irrelevant, ' (niet relevant)', '')) suffix
 FROM ppl
 LEFT JOIN datenodes AS dob ON ppl.date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON ppl.date_of_death = dod.datenode_id

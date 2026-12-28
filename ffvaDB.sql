@@ -172,6 +172,7 @@ CREATE TABLE `ppl` (
   `ppl_id` int(11) NOT NULL,
   `date_of_birth` int(11) NOT NULL DEFAULT 0,
   `date_of_death` int(11) NOT NULL DEFAULT 0,
+  `irrelevant` tinyint(1) NOT NULL DEFAULT 0 COMMENT 'don''t show by default',
   `username` varchar(64) DEFAULT NULL,
   `password` char(55) CHARACTER SET ascii COLLATE ascii_bin DEFAULT NULL COMMENT 'crypt $5$ with 8 salt '
 ) ENGINE=MyISAM DEFAULT CHARSET=utf8mb3 COLLATE=utf8mb3_unicode_ci;

@@ -3,6 +3,7 @@ require('lib.php');
 require('forms.php');
 require('ppl_search_form.php');
 require('add_child_form.php');
+require('irrelevant_form.php');
 
 $result = mysqli_query_safe(<<<EOT
 SELECT dob.date geboortedatum, IF(date_of_death = 0, NULL, IFNULL(dod.date, 'onbekend')) sterfdatum
@@ -134,6 +135,7 @@ html_head('Family, Friends & Vague Aquiantances DB', <<<EOT
 EOT
 ); ?>
 <? 
+echo('<form name="index" method="GET" action="index.php"><input type="hidden" name="date" value="'.get_date().'"/><input type="submit" value="Terug naar overzicht"/></form>'."\n");
 echo(sprint_form($ppl_search_form));
 echo('<p>ppl_id='.entenc($_GET['ppl_id']).', ');
 echo('<a href="tree.php?ppl_id='.entenc($_GET['ppl_id']).sprint_date_parm().'">tree</a>, ');
@@ -142,6 +144,8 @@ if (sprint_date_parm() != '') echo(', namen op '.get_date());
 echo('</p>'."\n");
 echo(sprint_table($result));
 echo('<p><a href="edit_death.php?ppl_id='.entenc($_GET['ppl_id']).'">overlijden invullen/wijzigen</a></p>'."\n");
+echo(sprint_form($irrelevant_form, array('irrelevant_ppl_id' => $_GET['ppl_id'],
+	'irrelevant' => sprint_singular("SELECT irrelevant FROM ppl WHERE ppl_id = '%q'", $_GET['ppl_id']))));
 echo(sprint_table($result2));
 echo('<p><a href="add_name.php?type=firstname&amp;ppl_id='.entenc($_GET['ppl_id']).'">voornaam toevoegen</a></p>'."\n");
 echo(sprint_table($result3));
