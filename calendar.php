@@ -10,14 +10,14 @@ $married = html_entity_decode('&#x26ad;', ENT_QUOTES, 'UTF-8');
 $sql_name = 'sql_name'; // to be able to use it in heredocs
 $result = mysqli_query_safe(<<<EOT
 SELECT day, month, GROUP_CONCAT(name SEPARATOR ', ') name  FROM (
-	SELECT DAY(dob.date) day, MONTH(dob.date) month, CONCAT({$sql_name('ppl.ppl_id')}, ' (', YEAR(dob.date), ')', IF(dod.date <= NOW(), ' $cross', ' ')) name
+	SELECT DAY(dob.date) day, MONTH(dob.date) month, CONCAT({$sql_name('ppl.ppl_id')}, ' (', YEAR(dob.date), ')', IF(date_of_death != 0 AND IFNULL(dod.date <= NOW(), TRUE), ' $cross', ' ')) name
 	FROM ppl
 	JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
 	LEFT JOIN datenodes AS dod ON date_of_death = dod.datenode_id
 	GROUP BY ppl_id
 	UNION
 	SELECT DAY(date) day, MONTH(date) month, CONCAT(GROUP_CONCAT(name ORDER BY date_of_birth SEPARATOR ' $unmarried ' ), ' (', YEAR(date), ')') name  FROM (
-		SELECT relation_id, type, dob.date date_of_birth, ppl_id, CONCAT({$sql_name('ppl.ppl_id')}, ' ', IF(dod.date <= NOW(), ' $cross', ' ')) name, re.date
+		SELECT relation_id, type, dob.date date_of_birth, ppl_id, CONCAT({$sql_name('ppl.ppl_id')}, ' ', IF(date_of_death != 0 AND IFNULL(dod.date <= NOW(), TRUE), ' $cross', ' ')) name, re.date
 		FROM relations
 		JOIN relations2ppl USING (relation_id)
 		JOIN ppl USING (ppl_id)
@@ -30,7 +30,7 @@ SELECT day, month, GROUP_CONCAT(name SEPARATOR ', ') name  FROM (
 	GROUP BY relation_id
 	UNION
 	SELECT DAY(date) day, MONTH(date) month, CONCAT(GROUP_CONCAT(name ORDER BY date_of_birth SEPARATOR ' $married ' ), ' (', YEAR(date), ')') partners  FROM (
-		SELECT relation_id, type, dob.date date_of_birth, ppl_id, CONCAT({$sql_name('ppl.ppl_id')}, ' ', IF(dod.date <= NOW(), ' $cross', ' ')) name, re.date
+		SELECT relation_id, type, dob.date date_of_birth, ppl_id, CONCAT({$sql_name('ppl.ppl_id')}, ' ', IF(date_of_death != 0 AND IFNULL(dod.date <= NOW(), TRUE), ' $cross', ' ')) name, re.date
 		FROM relations
 		JOIN relations2ppl USING (relation_id)
 		JOIN ppl USING (ppl_id)

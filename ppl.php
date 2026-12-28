@@ -5,7 +5,7 @@ require('ppl_search_form.php');
 require('add_child_form.php');
 
 $result = mysqli_query_safe(<<<EOT
-SELECT dob.date geboortedatum, dod.date sterfdatum
+SELECT dob.date geboortedatum, IF(date_of_death = 0, NULL, IFNULL(dod.date, 'onbekend')) sterfdatum
 FROM ppl
 LEFT JOIN datenodes AS dob ON date_of_birth = dob.datenode_id
 LEFT JOIN datenodes AS dod ON date_of_death = dod.datenode_id
@@ -141,6 +141,7 @@ echo('<a href="relations.php?ppl_id='.entenc($_GET['ppl_id']).sprint_date_parm()
 if (sprint_date_parm() != '') echo(', namen op '.get_date());
 echo('</p>'."\n");
 echo(sprint_table($result));
+echo('<p><a href="edit_death.php?ppl_id='.entenc($_GET['ppl_id']).'">overlijden invullen/wijzigen</a></p>'."\n");
 echo(sprint_table($result2));
 echo('<p><a href="add_name.php?type=firstname&amp;ppl_id='.entenc($_GET['ppl_id']).'">voornaam toevoegen</a></p>'."\n");
 echo(sprint_table($result3));
