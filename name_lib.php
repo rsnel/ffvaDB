@@ -96,6 +96,7 @@ function spelling_conflict($type, $found, $out, $ppl_id) {
 // call spelling_conflict first
 function store_name($type, $found, $out) {
 	if ($found) {
+		if (sprint_name_text($found) === sprint_name_text($out + array('type' => $type))) return $found['name_id'];
 		if ($type == 'surname') mysqli_query_safe("UPDATE surnames SET prefix = '%q', surname = '%q' WHERE surname_id = %u", $out['prefix'], $out['surname'], $found['name_id']);
 		else mysqli_query_safe("UPDATE firstnames SET firstname = '%q' WHERE firstname_id = %u", $out['firstname'], $found['name_id']);
 		return $found['name_id'];
