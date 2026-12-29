@@ -2,6 +2,7 @@
 require('lib.php');
 require('forms.php');
 require('address_lib.php');
+require('address_forms.php');
 require('newperson_form.php');
 validate_form($newperson_form, $out);
 
@@ -50,7 +51,7 @@ if ($out['surname']) {
 
 
 if ($out['city'] != '') {
-$address_id = find_or_create_address($out + array('extra_line' => ''));
+$address_id = find_or_create_address($out);
 
 mysqli_query_safe("INSERT INTO addresses2ppl ( address_id, ppl_id ) VALUES ( '$address_id', '$ppl_id' )");
 }

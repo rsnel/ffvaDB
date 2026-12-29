@@ -1,10 +1,17 @@
 <?
 
+// an address is optional here
+$newperson_address_controls = address_controls();
+foreach ($newperson_address_controls as $key => $c) {
+	$newperson_address_controls[$key]['required'] = false;
+	if ($c['name'] == 'city') unset($newperson_address_controls[$key]['validator']);
+}
+
 $newperson_form = array(
 	'name' => 'newperson',
 	'submit' => 'Opslaan',
 	'post' => 1,
-	'controls' => array(
+	'controls' => array_merge(array(
 		array(
 			'name' => 'firstname',
 			'label' => 'Voornaam',
@@ -85,46 +92,8 @@ $newperson_form = array(
 			'pp' => 'entenc',
 			'maxlength' => 32,
 			'pp_maxlength' => 32
-		),
-		array(
-			'name' => 'street',
-			'label' => 'Straat',
-			'required' => false,
-			'pp' => 'entenc',
-			'maxlength' => 64,
-			'pp_maxlength' => 64
-		),
-		array(
-			'name' => 'number',
-			'label' => 'Huisnummer(+toevoeging)',
-			'required' => false,
-			'pp' => 'entenc',
-			'maxlength' => 32,
-			'pp_maxlength' => 32
-		),
-		array(
-			'name' => 'zipcode',
-			'label' => 'Postcode',
-			'required' => false,
-			'pp' => 'entenc',
-			'maxlength' => 16,
-			'pp_maxlength' => 16
-		),
-		array(
-			'name' => 'city',
-			'label' => 'Plaats',
-			'required' => false,
-			'pp' => 'entenc',
-			'maxlength' => 64,
-			'pp_maxlength' => 64
-		),
-		array(
-			'name' => 'country',
-			'label' => 'Land',
-			'type' => 'select',
-			'options' => get_countries()
 		)
-	)
+	), find_address_control(), $newperson_address_controls)
 );
 
 ?>
