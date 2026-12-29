@@ -166,9 +166,6 @@ function delete_residence_form() {
 
 function address_script() {
 	return <<<EOT
-	$('#street').autocomplete({ source: "search.php?type=street" });
-	$('#zipcode').autocomplete({ source: "search.php?type=zipcode" });
-	$('#number').autocomplete({ source: "search.php?type=number" });
 	$('#city').autocomplete({ source: "search.php?type=city" });
 	$('#find_address').autocomplete({ source: "search_address.php", select: function(event, ui) {
 		$.each(ui.item.address, function(key, value) { $('#' + key).val(value); });

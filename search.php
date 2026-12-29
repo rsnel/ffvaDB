@@ -6,17 +6,8 @@ header('Content-Type: application/json');
 $term = mysqli_escape_data($_GET['term']);
 
 switch ($_GET['type']) {
-case 'street':	
-	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT street FROM addresses WHERE street LIKE '$term%'");
-	break;
-case 'zipcode':
-	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT zipcode FROM addresses WHERE zipcode LIKE '$term%'");
-	break;
 case 'city':
 	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT city FROM addresses WHERE city LIKE '$term%'");
-	break;
-case 'number':
-	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT number FROM addresses WHERE number LIKE '$term%'");
 	break;
 case 'prefix':
 	$result = mysqli_query($GLOBALS['db'], "SELECT DISTINCT prefix FROM surnames WHERE prefix LIKE '$term%'");
